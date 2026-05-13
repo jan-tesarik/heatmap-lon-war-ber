@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_8547d852c9504031bdb1d84161438b6e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_8547d852c9504031bdb1d84161438b6e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_8547d852c9504031bdb1d84161438b6e = L.map(
+                "map_8547d852c9504031bdb1d84161438b6e",
+                {
+                    center: [52.30970313508331, 13.308455108912003],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_ba05b0a54382508d77228360bbde8a4d = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ba05b0a54382508d77228360bbde8a4d.addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+    var color_map_42e6dd2bb35458f6e2a72c07ebb0fafa = {};
+
+    
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.color = d3.scale.threshold()
+              .domain([14.000000000000009, 14.385170340681372, 14.770340681362734, 15.155511022044097, 15.540681362725458, 15.92585170340682, 16.311022044088183, 16.696192384769546, 17.08136272545091, 17.46653306613227, 17.851703406813634, 18.236873747494997, 18.62204408817636, 19.007214428857722, 19.392384769539085, 19.777555110220447, 20.16272545090181, 20.547895791583173, 20.933066132264532, 21.318236472945895, 21.703406813627257, 22.088577154308624, 22.473747494989983, 22.858917835671345, 23.24408817635271, 23.62925851703407, 24.014428857715433, 24.399599198396796, 24.78476953907816, 25.16993987975952, 25.555110220440884, 25.940280561122243, 26.325450901803606, 26.71062124248497, 27.09579158316633, 27.480961923847694, 27.866132264529057, 28.25130260521042, 28.636472945891782, 29.021643286573145, 29.406813627254508, 29.79198396793587, 30.177154308617233, 30.562324649298596, 30.94749498997996, 31.33266533066132, 31.717835671342684, 32.103006012024046, 32.48817635270541, 32.87334669338677, 33.258517034068134, 33.6436873747495, 34.02885771543086, 34.41402805611222, 34.799198396793585, 35.18436873747494, 35.56953907815631, 35.954709418837666, 36.339879759519036, 36.72505010020039, 37.11022044088176, 37.49539078156312, 37.88056112224448, 38.26573146292584, 38.650901803607205, 39.036072144288575, 39.42124248496993, 39.80641282565129, 40.191583166332656, 40.57675350701402, 40.96192384769538, 41.347094188376744, 41.73226452905811, 42.11743486973947, 42.50260521042083, 42.887775551102195, 43.27294589178356, 43.65811623246492, 44.04328657314628, 44.428456913827645, 44.81362725450901, 45.19879759519037, 45.58396793587173, 45.969138276553096, 46.35430861723446, 46.739478957915814, 47.124649298597184, 47.50981963927855, 47.8949899799599, 48.280160320641265, 48.66533066132263, 49.050501002004, 49.43567134268535, 49.820841683366716, 50.20601202404808, 50.59118236472944, 50.97635270541081, 51.36152304609217, 51.74669338677353, 52.13186372745489, 52.517034068136255, 52.90220440881762, 53.28737474949898, 53.67254509018034, 54.057715430861705, 54.44288577154306, 54.82805611222443, 55.21322645290579, 55.598396793587156, 55.98356713426851, 56.368737474949874, 56.753907815631244, 57.13907815631261, 57.52424849699397, 57.909418837675325, 58.29458917835669, 58.67975951903806, 59.06492985971942, 59.450100200400776, 59.83527054108214, 60.22044088176351, 60.60561122244487, 60.99078156312623, 61.37595190380759, 61.76112224448895, 62.14629258517032, 62.53146292585168, 62.91663326653304, 63.3018036072144, 63.686973947895765, 64.07214428857714, 64.45731462925849, 64.84248496993986, 65.22765531062122, 65.61282565130259, 65.99799599198394, 66.38316633266531, 66.76833667334667, 67.15350701402804, 67.53867735470939, 67.92384769539076, 68.30901803607212, 68.69418837675349, 69.07935871743484, 69.4645290581162, 69.84969939879757, 70.23486973947894, 70.6200400801603, 71.00521042084165, 71.39038076152302, 71.77555110220439, 72.16072144288574, 72.5458917835671, 72.93106212424847, 73.31623246492983, 73.7014028056112, 74.08657314629255, 74.47174348697392, 74.85691382765528, 75.24208416833665, 75.627254509018, 76.01242484969937, 76.39759519038073, 76.7827655310621, 77.16793587174347, 77.55310621242482, 77.93827655310618, 78.32344689378755, 78.70861723446892, 79.09378757515027, 79.47895791583163, 79.86412825651298, 80.24929859719437, 80.63446893787572, 81.0196392785571, 81.40480961923845, 81.7899799599198, 82.17515030060117, 82.56032064128253, 82.9454909819639, 83.33066132264526, 83.71583166332661, 84.101002004008, 84.48617234468935, 84.8713426853707, 85.25651302605208, 85.64168336673343, 86.0268537074148, 86.41202404809616, 86.79719438877751, 87.18236472945888, 87.56753507014025, 87.95270541082162, 88.33787575150298, 88.72304609218433, 89.1082164328657, 89.49338677354706, 89.87855711422841, 90.26372745490978, 90.64889779559114, 91.03406813627251, 91.41923847695388, 91.80440881763523, 92.1895791583166, 92.57474949899796, 92.95991983967932, 93.34509018036069, 93.73026052104204, 94.11543086172341, 94.50060120240477, 94.88577154308612, 95.2709418837675, 95.65611222444886, 96.04128256513023, 96.42645290581159, 96.81162324649294, 97.19679358717431, 97.58196392785567, 97.96713426853702, 98.3523046092184, 98.73747494989975, 99.12264529058113, 99.50781563126249, 99.89298597194384, 100.27815631262521, 100.66332665330657, 101.04849699398794, 101.4336673346693, 101.81883767535065, 102.20400801603202, 102.58917835671338, 102.97434869739475, 103.35951903807612, 103.74468937875747, 104.12985971943884, 104.5150300601202, 104.90020040080155, 105.28537074148292, 105.67054108216428, 106.05571142284563, 106.44088176352702, 106.82605210420837, 107.21122244488974, 107.5963927855711, 107.98156312625245, 108.36673346693382, 108.75190380761518, 109.13707414829655, 109.5222444889779, 109.90741482965926, 110.29258517034064, 110.677755511022, 111.06292585170335, 111.44809619238472, 111.83326653306608, 112.21843687374745, 112.6036072144288, 112.98877755511016, 113.37394789579153, 113.75911823647289, 114.14428857715427, 114.52945891783563, 114.91462925851698, 115.29979959919835, 115.68496993987971, 116.07014028056106, 116.45531062124243, 116.84048096192379, 117.22565130260516, 117.61082164328651, 117.99599198396788, 118.38116232464925, 118.76633266533061, 119.15150300601198, 119.53667334669333, 119.92184368737469, 120.30701402805606, 120.69218436873741, 121.07735470941877, 121.46252505010015, 121.84769539078151, 122.23286573146288, 122.61803607214424, 123.00320641282559, 123.38837675350696, 123.77354709418832, 124.15871743486967, 124.54388777555104, 124.9290581162324, 125.31422845691378, 125.69939879759514, 126.08456913827649, 126.46973947895786, 126.85490981963922, 127.24008016032059, 127.62525050100194, 128.0104208416833, 128.39559118236465, 128.780761523046, 129.1659318637274, 129.55110220440875, 129.9362725450901, 130.3214428857715, 130.70661322645284, 131.0917835671342, 131.47695390781556, 131.8621242484969, 132.2472945891783, 132.63246492985965, 133.017635270541, 133.4028056112224, 133.78797595190375, 134.1731462925851, 134.55831663326646, 134.9434869739478, 135.3286573146292, 135.71382765531055, 136.0989979959919, 136.48416833667326, 136.86933867735465, 137.254509018036, 137.63967935871736, 138.02484969939871, 138.4100200400801, 138.79519038076145, 139.1803607214428, 139.56553106212417, 139.95070140280552, 140.3358717434869, 140.72104208416826, 141.10621242484962, 141.491382765531, 141.87655310621236, 142.2617234468937, 142.64689378757507, 143.03206412825642, 143.4172344689378, 143.80240480961916, 144.18757515030052, 144.57274549098187, 144.95791583166323, 145.34308617234458, 145.72825651302594, 146.11342685370735, 146.4985971943887, 146.88376753507006, 147.26893787575142, 147.65410821643277, 148.03927855711416, 148.42444889779551, 148.80961923847687, 149.19478957915823, 149.57995991983958, 149.96513026052097, 150.35030060120232, 150.73547094188368, 151.12064128256503, 151.5058116232464, 151.89098196392777, 152.27615230460913, 152.66132264529048, 153.04649298597184, 153.4316633266532, 153.81683366733458, 154.20200400801596, 154.58717434869732, 154.97234468937867, 155.35751503006003, 155.74268537074138, 156.12785571142277, 156.51302605210412, 156.89819639278548, 157.28336673346683, 157.6685370741482, 158.05370741482957, 158.43887775551093, 158.82404809619229, 159.20921843687364, 159.594388777555, 159.97955911823638, 160.36472945891774, 160.7498997995991, 161.13507014028048, 161.52024048096183, 161.90541082164322, 162.29058116232457, 162.67575150300593, 163.06092184368728, 163.44609218436864, 163.83126252505, 164.21643286573138, 164.60160320641273, 164.9867735470941, 165.37194388777544, 165.7571142284568, 166.14228456913818, 166.52745490981954, 166.9126252505009, 167.29779559118225, 167.6829659318636, 168.068136272545, 168.45330661322635, 168.83847695390773, 169.22364729458909, 169.60881763527044, 169.99398797595182, 170.37915831663318, 170.76432865731454, 171.1494989979959, 171.53466933867725, 171.9198396793586, 172.30501002004, 172.69018036072134, 173.0753507014027, 173.46052104208405, 173.8456913827654, 174.2308617234468, 174.61603206412815, 175.0012024048095, 175.38637274549086, 175.77154308617222, 176.15671342685363, 176.54188376753498, 176.92705410821634, 177.3122244488977, 177.69739478957905, 178.08256513026043, 178.4677354709418, 178.85290581162315, 179.2380761523045, 179.62324649298586, 180.0084168336672, 180.3935871743486, 180.77875751502995, 181.1639278557113, 181.54909819639266, 181.93426853707402, 182.3194388777554, 182.70460921843676, 183.0897795591181, 183.47494989979947, 183.86012024048085, 184.24529058116224, 184.6304609218436, 185.01563126252495, 185.4008016032063, 185.78597194388766, 186.17114228456904, 186.5563126252504, 186.94148296593175, 187.3266533066131, 187.71182364729447, 188.09699398797585, 188.4821643286572, 188.86733466933856, 189.25250501001992, 189.63767535070127, 190.02284569138263, 190.408016032064, 190.79318637274537, 191.17835671342672, 191.5635270541081, 191.94869739478946, 192.33386773547085, 192.7190380761522, 193.10420841683356, 193.4893787575149, 193.87454909819627, 194.25971943887765, 194.644889779559, 195.03006012024036, 195.41523046092172, 195.80040080160308, 196.18557114228446, 196.57074148296581, 196.95591182364717, 197.34108216432853, 197.72625250500988, 198.11142284569124, 198.49659318637262, 198.881763527054, 199.26693386773536, 199.65210420841672, 200.03727454909807, 200.42244488977946, 200.8076152304608, 201.19278557114217, 201.57795591182352, 201.96312625250488, 202.34829659318626, 202.73346693386762, 203.11863727454897, 203.50380761523033, 203.88897795591168, 204.27414829659307, 204.65931863727442, 205.04448897795578, 205.42965931863714, 205.8148296593185, 206.1999999999999])
+              .range(['#ffffb2ff', '#ffffb2ff', '#ffffb1ff', '#fffeb0ff', '#fffeafff', '#fffdafff', '#fffdaeff', '#fffdadff', '#fffcadff', '#fffcacff', '#fffbabff', '#fffbabff', '#fffbaaff', '#fffaa9ff', '#fffaa9ff', '#fff9a8ff', '#fff9a7ff', '#fff9a6ff', '#fff8a6ff', '#fff8a5ff', '#fff7a4ff', '#fff7a4ff', '#fff6a3ff', '#fff6a2ff', '#fff6a2ff', '#fff5a1ff', '#fff5a0ff', '#fff4a0ff', '#fff49fff', '#fff49eff', '#fff39dff', '#fff39dff', '#fff29cff', '#fff29bff', '#fff29bff', '#fff19aff', '#fff199ff', '#fff099ff', '#fff098ff', '#ffef97ff', '#ffef97ff', '#ffef96ff', '#ffee95ff', '#ffee94ff', '#ffed94ff', '#ffed93ff', '#ffed92ff', '#ffec92ff', '#ffec91ff', '#ffeb90ff', '#ffeb90ff', '#ffeb8fff', '#ffea8eff', '#ffea8eff', '#ffe98dff', '#ffe98cff', '#ffe98bff', '#ffe88bff', '#ffe88aff', '#ffe789ff', '#ffe789ff', '#ffe688ff', '#ffe687ff', '#ffe687ff', '#ffe586ff', '#ffe585ff', '#ffe485ff', '#ffe484ff', '#ffe483ff', '#ffe382ff', '#ffe382ff', '#ffe281ff', '#ffe280ff', '#ffe280ff', '#ffe17fff', '#ffe17eff', '#ffe07eff', '#ffe07dff', '#ffdf7cff', '#ffdf7cff', '#ffdf7bff', '#ffde7aff', '#ffde79ff', '#ffdd79ff', '#ffdd78ff', '#ffdd77ff', '#ffdc77ff', '#ffdc76ff', '#ffdb75ff', '#ffdb75ff', '#ffdb74ff', '#ffda73ff', '#ffda73ff', '#ffd972ff', '#ffd971ff', '#ffd970ff', '#ffd870ff', '#ffd86fff', '#ffd76eff', '#ffd76eff', '#ffd66dff', '#ffd66cff', '#ffd66cff', '#ffd56bff', '#ffd56aff', '#ffd46aff', '#ffd469ff', '#ffd468ff', '#ffd367ff', '#ffd367ff', '#ffd266ff', '#ffd265ff', '#ffd265ff', '#ffd164ff', '#ffd163ff', '#ffd063ff', '#ffd062ff', '#ffcf61ff', '#ffcf61ff', '#ffcf60ff', '#ffce5fff', '#ffce5eff', '#ffcd5eff', '#ffcd5dff', '#ffcd5cff', '#fecc5cff', '#fecc5cff', '#fecb5bff', '#fecb5bff', '#feca5bff', '#feca5bff', '#fec95aff', '#fec95aff', '#fec85aff', '#fec859ff', '#fec759ff', '#fec759ff', '#fec659ff', '#fec658ff', '#fec558ff', '#fec558ff', '#fec458ff', '#fec457ff', '#fec357ff', '#fec357ff', '#fec257ff', '#fec256ff', '#fec156ff', '#fec156ff', '#fec056ff', '#febf55ff', '#febf55ff', '#febe55ff', '#febe55ff', '#febd54ff', '#febd54ff', '#febc54ff', '#febc54ff', '#febb53ff', '#febb53ff', '#feba53ff', '#feba53ff', '#feb952ff', '#feb952ff', '#feb852ff', '#feb851ff', '#feb751ff', '#feb751ff', '#feb651ff', '#feb650ff', '#feb550ff', '#feb550ff', '#feb450ff', '#feb44fff', '#feb34fff', '#feb34fff', '#feb24fff', '#feb24eff', '#feb14eff', '#feb14eff', '#feb04eff', '#feb04dff', '#feaf4dff', '#feaf4dff', '#feae4dff', '#feae4cff', '#fead4cff', '#fead4cff', '#feac4cff', '#feac4bff', '#feab4bff', '#feab4bff', '#feaa4bff', '#feaa4aff', '#fea94aff', '#fea94aff', '#fea84aff', '#fea849ff', '#fea749ff', '#fea749ff', '#fea648ff', '#fea648ff', '#fea548ff', '#fea548ff', '#fea447ff', '#fea447ff', '#fea347ff', '#fea347ff', '#fea246ff', '#fea246ff', '#fea146ff', '#fea146ff', '#fea045ff', '#fea045ff', '#fe9f45ff', '#fe9f45ff', '#fe9e44ff', '#fe9e44ff', '#fe9d44ff', '#fe9d44ff', '#fe9c43ff', '#fe9c43ff', '#fe9b43ff', '#fe9a43ff', '#fe9a42ff', '#fe9942ff', '#fe9942ff', '#fe9842ff', '#fe9841ff', '#fe9741ff', '#fe9741ff', '#fe9640ff', '#fe9640ff', '#fe9540ff', '#fe9540ff', '#fe943fff', '#fe943fff', '#fe933fff', '#fe933fff', '#fe923eff', '#fe923eff', '#fe913eff', '#fe913eff', '#fe903dff', '#fe903dff', '#fe8f3dff', '#fe8f3dff', '#fe8e3cff', '#fe8e3cff', '#fd8d3cff', '#fd8d3cff', '#fd8c3bff', '#fd8b3bff', '#fd8b3bff', '#fd8a3bff', '#fd893aff', '#fd893aff', '#fd883aff', '#fd873aff', '#fc873aff', '#fc8639ff', '#fc8539ff', '#fc8539ff', '#fc8439ff', '#fc8338ff', '#fc8338ff', '#fc8238ff', '#fc8238ff', '#fc8138ff', '#fb8037ff', '#fb8037ff', '#fb7f37ff', '#fb7e37ff', '#fb7e36ff', '#fb7d36ff', '#fb7c36ff', '#fb7c36ff', '#fb7b36ff', '#fb7a35ff', '#fa7a35ff', '#fa7935ff', '#fa7835ff', '#fa7834ff', '#fa7734ff', '#fa7634ff', '#fa7634ff', '#fa7534ff', '#fa7433ff', '#f97433ff', '#f97333ff', '#f97233ff', '#f97232ff', '#f97132ff', '#f97032ff', '#f97032ff', '#f96f31ff', '#f96e31ff', '#f96e31ff', '#f86d31ff', '#f86c31ff', '#f86c30ff', '#f86b30ff', '#f86a30ff', '#f86a30ff', '#f8692fff', '#f8682fff', '#f8682fff', '#f7672fff', '#f7662fff', '#f7662eff', '#f7652eff', '#f7642eff', '#f7642eff', '#f7632dff', '#f7622dff', '#f7622dff', '#f7612dff', '#f6612dff', '#f6602cff', '#f65f2cff', '#f65f2cff', '#f65e2cff', '#f65d2bff', '#f65d2bff', '#f65c2bff', '#f65b2bff', '#f55b2aff', '#f55a2aff', '#f5592aff', '#f5592aff', '#f5582aff', '#f55729ff', '#f55729ff', '#f55629ff', '#f55529ff', '#f55528ff', '#f45428ff', '#f45328ff', '#f45328ff', '#f45228ff', '#f45127ff', '#f45127ff', '#f45027ff', '#f44f27ff', '#f44f26ff', '#f44e26ff', '#f34d26ff', '#f34d26ff', '#f34c26ff', '#f34b25ff', '#f34b25ff', '#f34a25ff', '#f34925ff', '#f34924ff', '#f34824ff', '#f24724ff', '#f24724ff', '#f24624ff', '#f24523ff', '#f24523ff', '#f24423ff', '#f24323ff', '#f24322ff', '#f24222ff', '#f24122ff', '#f14122ff', '#f14021ff', '#f14021ff', '#f13f21ff', '#f13e21ff', '#f13e21ff', '#f13d20ff', '#f13c20ff', '#f13c20ff', '#f03b20ff', '#f03a20ff', '#f03a20ff', '#ef3920ff', '#ef3920ff', '#ee3820ff', '#ee3820ff', '#ee3820ff', '#ed3720ff', '#ed3720ff', '#ec3620ff', '#ec3620ff', '#ec3520ff', '#eb3520ff', '#eb3420ff', '#ea3420ff', '#ea3320ff', '#ea3320ff', '#e93220ff', '#e93221ff', '#e83121ff', '#e83121ff', '#e83021ff', '#e73021ff', '#e72f21ff', '#e62f21ff', '#e62f21ff', '#e52e21ff', '#e52e21ff', '#e52d21ff', '#e42d21ff', '#e42c21ff', '#e32c21ff', '#e32b21ff', '#e32b21ff', '#e22a21ff', '#e22a21ff', '#e12921ff', '#e12921ff', '#e12821ff', '#e02822ff', '#e02722ff', '#df2722ff', '#df2622ff', '#de2622ff', '#de2522ff', '#de2522ff', '#dd2522ff', '#dd2422ff', '#dc2422ff', '#dc2322ff', '#dc2322ff', '#db2222ff', '#db2222ff', '#da2122ff', '#da2122ff', '#da2022ff', '#d92022ff', '#d91f22ff', '#d81f22ff', '#d81e23ff', '#d81e23ff', '#d71d23ff', '#d71d23ff', '#d61c23ff', '#d61c23ff', '#d51c23ff', '#d51b23ff', '#d51b23ff', '#d41a23ff', '#d41a23ff', '#d31923ff', '#d31923ff', '#d31823ff', '#d21823ff', '#d21723ff', '#d11723ff', '#d11623ff', '#d11623ff', '#d01523ff', '#d01523ff', '#cf1424ff', '#cf1424ff', '#ce1324ff', '#ce1324ff', '#ce1224ff', '#cd1224ff', '#cd1224ff', '#cc1124ff', '#cc1124ff', '#cc1024ff', '#cb1024ff', '#cb0f24ff', '#ca0f24ff', '#ca0e24ff', '#ca0e24ff', '#c90d24ff', '#c90d24ff', '#c80c24ff', '#c80c24ff', '#c80b24ff', '#c70b24ff', '#c70a25ff', '#c60a25ff', '#c60925ff', '#c50925ff', '#c50925ff', '#c50825ff', '#c40825ff', '#c40725ff', '#c30725ff', '#c30625ff', '#c30625ff', '#c20525ff', '#c20525ff', '#c10425ff', '#c10425ff', '#c10325ff', '#c00325ff', '#c00225ff', '#bf0225ff', '#bf0125ff', '#be0126ff', '#be0026ff', '#be0026ff', '#bd0026ff']);
+    
+
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.x = d3.scale.linear()
+              .domain([14.000000000000009, 206.1999999999999])
+              .range([0, 450 - 50]);
+
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.legend = L.control({position: 'topright'});
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.legend.addTo(map_8547d852c9504031bdb1d84161438b6e);
+
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.xAxis = d3.svg.axis()
+        .scale(color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([14.000000000000009, 62.049999999999976, 110.09999999999995, 158.14999999999992, 206.19999999999987]);
+
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.g = color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.g.selectAll("rect")
+        .data(color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.x(color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.color.domain()[i - 1]) : color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.x.range()[0],
+            x1: i < color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.color.domain().length ? color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.x(color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.color.domain()[i]) : color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.g.call(color_map_42e6dd2bb35458f6e2a72c07ebb0fafa.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Order count (super-zone)");
+    
+            var circle_fab06d9bdc7472541d797443c08c17c4 = L.circle(
+                [52.523206944444446, 13.39966574074074],
+                {"bubblingMouseEvents": true, "color": "#7b2d8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7b2d8e", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 2}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_fab06d9bdc7472541d797443c08c17c4.bindTooltip(
+                `<div>
+                     #2 101 — 216 orders (5 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_26bf63e53868d1018f930ae5e32ffb20 = L.marker(
+                [52.523206944444446, 13.39966574074074],
+                {
+}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            var div_icon_0ee984627d5712e133264e708607b447 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16px;font-weight:bold;color:white;text-shadow:1px 1px 3px #000;text-align:center;\"\u003e2\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                marker_26bf63e53868d1018f930ae5e32ffb20.setIcon(div_icon_0ee984627d5712e133264e708607b447);
+            
+    
+            var circle_81247934e56ac00f9a7a119c6c72b91a = L.circle(
+                [52.5119465408805, 13.454503773584905],
+                {"bubblingMouseEvents": true, "color": "#7b2d8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7b2d8e", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 2}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_81247934e56ac00f9a7a119c6c72b91a.bindTooltip(
+                `<div>
+                     #4 102 — 159 orders (4 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_61056b3cae4f9f4850f36c039174fc8f = L.marker(
+                [52.5119465408805, 13.454503773584905],
+                {
+}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            var div_icon_071a7bb7262c4944958f8446adb28aca = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16px;font-weight:bold;color:white;text-shadow:1px 1px 3px #000;text-align:center;\"\u003e4\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                marker_61056b3cae4f9f4850f36c039174fc8f.setIcon(div_icon_071a7bb7262c4944958f8446adb28aca);
+            
+    
+            var circle_838291e3c514f07b9ae75c8627ac569a = L.circle(
+                [52.506, 13.50334094488189],
+                {"bubblingMouseEvents": true, "color": "#f97032ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f97032ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_838291e3c514f07b9ae75c8627ac569a.bindTooltip(
+                `<div>
+                     103 — 127 orders (7 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_47b8af9940ed1d4dd41c9c9e82fb6d1e = L.circle(
+                [52.540604583333334, 13.424427083333335],
+                {"bubblingMouseEvents": true, "color": "#7b2d8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7b2d8e", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 2}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_47b8af9940ed1d4dd41c9c9e82fb6d1e.bindTooltip(
+                `<div>
+                     #1 104 — 240 orders (6 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_37d8328d5afe5dae9352e0c3e392172c = L.marker(
+                [52.540604583333334, 13.424427083333335],
+                {
+}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            var div_icon_d168f83db27529fb84bfce4190b01929 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16px;font-weight:bold;color:white;text-shadow:1px 1px 3px #000;text-align:center;\"\u003e1\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                marker_37d8328d5afe5dae9352e0c3e392172c.setIcon(div_icon_d168f83db27529fb84bfce4190b01929);
+            
+    
+            var circle_b930c771179fe33223fa4e7272a8ef33 = L.circle(
+                [52.522481437125755, 13.330969461077842],
+                {"bubblingMouseEvents": true, "color": "#7b2d8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7b2d8e", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 2}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_b930c771179fe33223fa4e7272a8ef33.bindTooltip(
+                `<div>
+                     #3 105 — 167 orders (8 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_165b6304789a8a5ddc0a0a4201924537 = L.marker(
+                [52.522481437125755, 13.330969461077842],
+                {
+}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            var div_icon_1a2be6e8b0aba0ec66cd8a5cbfd28798 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16px;font-weight:bold;color:white;text-shadow:1px 1px 3px #000;text-align:center;\"\u003e3\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                marker_165b6304789a8a5ddc0a0a4201924537.setIcon(div_icon_1a2be6e8b0aba0ec66cd8a5cbfd28798);
+            
+    
+            var circle_a89bb52b13b058a292592e3a19e853cb = L.circle(
+                [52.50711666666667, 13.31095],
+                {"bubblingMouseEvents": true, "color": "#ffd56aff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffd56aff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_a89bb52b13b058a292592e3a19e853cb.bindTooltip(
+                `<div>
+                     106 — 54 orders (4 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_cde0a75fe2dab8e374f697c2a9d0f85b = L.circle(
+                [52.4948581081081, 13.333493243243245],
+                {"bubblingMouseEvents": true, "color": "#f34c26ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f34c26ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_cde0a75fe2dab8e374f697c2a9d0f85b.bindTooltip(
+                `<div>
+                     107 — 148 orders (14 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_c0eed27787c319e6d904f38f29a994e7 = L.circle(
+                [52.48143166666667, 13.353153333333333],
+                {"bubblingMouseEvents": true, "color": "#ffce60ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffce60ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_c0eed27787c319e6d904f38f29a994e7.bindTooltip(
+                `<div>
+                     108 — 60 orders (4 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_fd4eecce5507795797624f970717bc62 = L.circle(
+                [52.495302649006625, 13.409600662251657],
+                {"bubblingMouseEvents": true, "color": "#7b2d8e", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7b2d8e", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 2}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_fd4eecce5507795797624f970717bc62.bindTooltip(
+                `<div>
+                     #5 109 — 151 orders (7 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0dd7ad098fff0cebc7469e12c952a9aa = L.marker(
+                [52.495302649006625, 13.409600662251657],
+                {
+}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            var div_icon_b1d2dd0ed449b09127b157a0e6fe093a = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:16px;font-weight:bold;color:white;text-shadow:1px 1px 3px #000;text-align:center;\"\u003e5\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+                marker_0dd7ad098fff0cebc7469e12c952a9aa.setIcon(div_icon_b1d2dd0ed449b09127b157a0e6fe093a);
+            
+    
+            var circle_d2f239e3b2100511667153de2c9e2079 = L.circle(
+                [52.47703698630138, 13.43373493150685],
+                {"bubblingMouseEvents": true, "color": "#f45027ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f45027ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_d2f239e3b2100511667153de2c9e2079.bindTooltip(
+                `<div>
+                     120 — 146 orders (10 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_a986026a3ed6315e1a8be85298f5b964 = L.circle(
+                [52.461439999999996, 13.341342608695653],
+                {"bubblingMouseEvents": true, "color": "#fc8539ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fc8539ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_a986026a3ed6315e1a8be85298f5b964.bindTooltip(
+                `<div>
+                     121 — 115 orders (12 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_5c3352f19fe13dbcdfb6305bbdd92c4a = L.circle(
+                [52.429541538461535, 13.320640000000001],
+                {"bubblingMouseEvents": true, "color": "#fec85aff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fec85aff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_5c3352f19fe13dbcdfb6305bbdd92c4a.bindTooltip(
+                `<div>
+                     122 — 65 orders (8 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_f42e8ab74e1731f54c5a76acbd84e9fc = L.circle(
+                [52.41898142857143, 13.441265714285715],
+                {"bubblingMouseEvents": true, "color": "#fec257ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fec257ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_f42e8ab74e1731f54c5a76acbd84e9fc.bindTooltip(
+                `<div>
+                     123 — 70 orders (10 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_dea9a33c5fee77f7d131306236fb536a = L.circle(
+                [52.457917333333334, 13.517818666666669],
+                {"bubblingMouseEvents": true, "color": "#febb53ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#febb53ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_dea9a33c5fee77f7d131306236fb536a.bindTooltip(
+                `<div>
+                     124 — 75 orders (6 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_05d0140f5911fd12d680e42269d26297 = L.circle(
+                [52.425669736842096, 13.598077631578947],
+                {"bubblingMouseEvents": true, "color": "#feba53ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#feba53ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_05d0140f5911fd12d680e42269d26297.bindTooltip(
+                `<div>
+                     125 — 76 orders (8 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_de5991e7d586335164b1f99608351fe5 = L.circle(
+                [52.52141044776119, 13.58688656716418],
+                {"bubblingMouseEvents": true, "color": "#fec659ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fec659ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_de5991e7d586335164b1f99608351fe5.bindTooltip(
+                `<div>
+                     126 — 67 orders (11 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_e3534bb716e1d5711f617c1a097565dd = L.circle(
+                [52.55789029126213, 13.477782524271845],
+                {"bubblingMouseEvents": true, "color": "#fe9640ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fe9640ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_e3534bb716e1d5711f617c1a097565dd.bindTooltip(
+                `<div>
+                     130 — 103 orders (8 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_969075c00cd177a02c8054fe5a191adf = L.circle(
+                [52.593242000000004, 13.424064999999999],
+                {"bubblingMouseEvents": true, "color": "#fe9a42ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fe9a42ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_969075c00cd177a02c8054fe5a191adf.bindTooltip(
+                `<div>
+                     131 — 100 orders (6 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_a41b4cad42ee3e6b8f55653d8bcab434 = L.circle(
+                [52.54842429906542, 13.369654205607478],
+                {"bubblingMouseEvents": true, "color": "#fe913eff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fe913eff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_a41b4cad42ee3e6b8f55653d8bcab434.bindTooltip(
+                `<div>
+                     133 — 107 orders (7 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_7c9aedf2ae5163d2625dd6967e4159fc = L.circle(
+                [52.594826086956516, 13.337943478260868],
+                {"bubblingMouseEvents": true, "color": "#fec357ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fec357ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_7c9aedf2ae5163d2625dd6967e4159fc.bindTooltip(
+                `<div>
+                     134 — 69 orders (10 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_e49a43bd428cca6c620cced3c274a77e = L.circle(
+                [52.55550962962964, 13.213533333333332],
+                {"bubblingMouseEvents": true, "color": "#f7622dff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#f7622dff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_e49a43bd428cca6c620cced3c274a77e.bindTooltip(
+                `<div>
+                     135 — 135 orders (14 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_ee3d81acf6c155e2615f083e5774199a = L.circle(
+                [52.5416, 13.274349999999998],
+                {"bubblingMouseEvents": true, "color": "#ffffb2ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffb2ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_ee3d81acf6c155e2615f083e5774199a.bindTooltip(
+                `<div>
+                     136 — 4 orders (2 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_0ccd5be460912c07c8132f583d8758e2 = L.circle(
+                [52.50445322580645, 13.242320967741934],
+                {"bubblingMouseEvents": true, "color": "#fecc5cff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fecc5cff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_0ccd5be460912c07c8132f583d8758e2.bindTooltip(
+                `<div>
+                     140 — 62 orders (6 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_aaa3030e7ca1b35df4219d28a9133c1e = L.circle(
+                [52.45498677685949, 13.26185785123967],
+                {"bubblingMouseEvents": true, "color": "#fb7a35ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fb7a35ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_aaa3030e7ca1b35df4219d28a9133c1e.bindTooltip(
+                `<div>
+                     141 — 121 orders (10 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_cd49df7d8c86897020c77127d7671b1e = L.circle(
+                [47.6167, 11.35],
+                {"bubblingMouseEvents": true, "color": "#ffffb2ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ffffb2ff", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1500, "stroke": true, "weight": 1}
+            ).addTo(map_8547d852c9504031bdb1d84161438b6e);
+        
+    
+            circle_cd49df7d8c86897020c77127d7671b1e.bindTooltip(
+                `<div>
+                     824 — 1 orders (1 zipcodes)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
